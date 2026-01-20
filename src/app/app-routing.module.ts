@@ -11,6 +11,14 @@ const routes: Routes = [
     redirectTo: 'home',
     pathMatch: 'full'
   },
+  {
+    path: 'add',
+    loadChildren: () => import('./add-course/add-course.module').then( m => m.AddCoursePageModule)
+  },
+  {
+    path: 'details/:id',
+    loadChildren: () => import('./details-course/details-course.module').then( m => m.DetailsCoursePageModule)
+  },
 ];
 
 @NgModule({

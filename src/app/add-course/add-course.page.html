@@ -1,0 +1,82 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>addCourse</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="ion-margin">
+    <form #f="ngForm">
+        <ion-card>
+            <ion-card-header>
+                <ion-card-title>Informations du cours</ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+                
+                <ion-label>Titre du cours*</ion-label>
+                <ion-input ngModel name="title" type="text"></ion-input>
+                <ion-label>Auteur du cours*</ion-label>
+                <ion-input ngModel name="author" type="text"></ion-input>
+                <ion-label>Logo du cours*</ion-label>
+                <ion-input #inpLogo ngModel name="logo" type="url"></ion-input>
+                @if (inpLogo.value) {
+                    <div class="image-preview">
+                        <img [src]="inpLogo.value">
+                        
+                    </div>
+                    
+                    
+                }
+                @else {
+                    <i>Aucun logo saisi</i>
+                }
+         </ion-card-content>
+        </ion-card>
+        <ion-card>
+            <ion-card-header>
+                <ion-card-title>Mots-clés</ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+                
+                <ion-label>Mots-clés</ion-label>
+                <ion-input [(ngModel)]="inputKeyword" [ngModelOptions]="{standalone : true}" (keydown.space)="addKeyword()" type="text"></ion-input>
+                @for (kw of tabKeywords; track $index) {
+                    <ion-chip (click)="deleteKeyword(kw)" color="primary">{{ kw }} </ion-chip>
+                }
+              
+         </ion-card-content>
+        </ion-card>
+        <ion-card>
+            <ion-card-header>
+                <ion-card-title>Photos additionnelles</ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+                
+               @if (!tabPhotos.length) {
+                <ion-label class="ion-text-align">Aucune photo ajoutée</ion-label>
+                <ion-button (click)="presentActionSheet()" color="primary" fill="outline" expand="block"><ion-icon name="camera-outline" slot="start"></ion-icon>Ajouter une Photo</ion-button> 
+               }
+               @else {
+                <ion-grid>
+                    <ion-row>
+                        @for (photo of tabPhotos; track $index) {
+                            <ion-col size="6">
+                                <img style="width: 100%; height: 120%; object-fit: cover; border-radius: 8px;" class="photo-container" [src]="photo">
+                                <ion-button (click)="deletePhoto(photo)" class="delete-button" color="danger" size="small" fill="clear">
+                                    <ion-icon name="trash-outline"></ion-icon>
+                                </ion-button>
+                            </ion-col>
+                            
+                        }
+                    </ion-row>
+                </ion-grid>
+                
+               }
+               
+               <ion-button (click)="submitHandler(f.value)" expand="block" color="success">Ajouter ce cours</ion-button>
+              
+         </ion-card-content>
+        </ion-card>
+    </form>
+  </div>
+</ion-content>
